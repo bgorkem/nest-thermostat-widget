@@ -4,8 +4,8 @@
   "private": true,
   "description": "Compact desktop widget for a Google Nest thermostat",
   "main": "./out/main/index.js",
-  "author": "Personal use",
-  "license": "UNLICENSED",
+  "author": "Bulent Gorkem",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },

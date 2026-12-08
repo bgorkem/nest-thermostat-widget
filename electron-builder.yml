@@ -1,6 +1,6 @@
 appId: com.personal.nest-thermostat-widget
 productName: Nest Thermostat
-copyright: Copyright © 2026
+copyright: Copyright © 2026 Bulent Gorkem
 directories:
   output: release
   buildResources: build

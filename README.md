@@ -132,3 +132,11 @@ Demo mode, captured from the running window:
 ![Offline](docs/screenshots/widget-offline.png)
 
 ![Setup](docs/screenshots/widget-setup.png)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Acknowledgments
+
+This project was built with [Grok Build](https://grok.com) (formerly Cursor).
