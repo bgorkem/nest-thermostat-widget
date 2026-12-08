@@ -21,8 +21,8 @@ describe('demo fleet', () => {
     const device = fleet.list()[0]
     expect(device).toBeDefined()
     if (!device) return
-    fleet.execute(device.resourceName, buildSetHeat(21.55))
-    expect(fleet.list()[0]?.heatCelsius).toBe(21.55)
+    fleet.execute(device.resourceName, buildSetHeat(21.5))
+    expect(fleet.list()[0]?.heatCelsius).toBe(21.5)
     expect(fleet.list()[0]?.hvacStatus).toBe('HEATING')
 
     const offline = new DemoFleet(createDemoDevices('offline'))

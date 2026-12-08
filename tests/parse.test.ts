@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseDeviceList } from '../src/shared/parse'
 
 const downstairs = {
-  name: 'enterprises/01b89564-a122-4435-a470-f1c6855cb8ac/devices/DEVICE_ID',
+  name: 'enterprises/project-id/devices/DEVICE_ID',
   type: 'sdm.devices.types.THERMOSTAT',
   traits: {
     'sdm.devices.traits.Info': { customName: '' },
@@ -25,7 +25,7 @@ const downstairs = {
   },
   parentRelations: [
     {
-      parent: 'enterprises/01b89564-a122-4435-a470-f1c6855cb8ac/structures/s/rooms/r',
+      parent: 'enterprises/project-id/structures/s/rooms/r',
       displayName: 'Downstairs',
     },
   ],

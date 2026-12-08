@@ -574,6 +574,11 @@ form {
   user-select: text;
 }
 
+.input input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
 .primary,
 .secondary {
   -webkit-app-region: no-drag;

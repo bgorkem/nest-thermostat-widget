@@ -22,15 +22,17 @@ export function roundHundredths(value: number): number {
   return Math.round(value * 100) / 100
 }
 
+export function roundToHalfDegree(value: number): number {
+  return Math.round(value * 2) / 2
+}
+
 export function clampSetpoint(value: number): number {
-  const rounded = roundHundredths(value)
-  return Math.min(SETPOINT_MAX_C, Math.max(SETPOINT_MIN_C, rounded))
+  const snapped = roundToHalfDegree(value)
+  return Math.min(SETPOINT_MAX_C, Math.max(SETPOINT_MIN_C, snapped))
 }
 
 export function stepSetpoint(current: number, direction: -1 | 1): number {
-  const hundredths = Math.round(current * 100) + direction * SETPOINT_STEP * 100
-  const clamped = Math.min(SETPOINT_MAX_C * 100, Math.max(SETPOINT_MIN_C * 100, hundredths))
-  return clamped / 100
+  return clampSetpoint(roundToHalfDegree(current) + direction * SETPOINT_STEP)
 }
 
 export function buildSetHeat(celsius: number): CommandBody {

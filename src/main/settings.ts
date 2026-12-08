@@ -1,13 +1,7 @@
 import { app } from 'electron'
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import {
-  DEFAULT_CLIENT_ID,
-  DEFAULT_POLL_INTERVAL_SEC,
-  DEFAULT_PROJECT_ID,
-  MAX_POLL_INTERVAL_SEC,
-  MIN_POLL_INTERVAL_SEC,
-} from '../shared/constants'
+import { DEFAULT_POLL_INTERVAL_SEC, MAX_POLL_INTERVAL_SEC, MIN_POLL_INTERVAL_SEC } from '../shared/constants'
 import type { WindowMode } from '../shared/types'
 import { isRecord } from '../shared/guards'
 
@@ -39,8 +33,8 @@ export function updateSettings(patch: Partial<StoredSettings>): StoredSettings {
 export function defaultSettings(): StoredSettings {
   return {
     version: 1,
-    projectId: DEFAULT_PROJECT_ID,
-    clientId: DEFAULT_CLIENT_ID,
+    projectId: '',
+    clientId: '',
     pollIntervalSec: DEFAULT_POLL_INTERVAL_SEC,
     windowMode: 'desktop',
   }

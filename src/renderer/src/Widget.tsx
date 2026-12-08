@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ageLabel, formatCelsius, formatHumidity } from '../../shared/format'
+import { ageLabel, formatCelsius, formatHumidity, formatSetpoint } from '../../shared/format'
 import type { AppState, EcoModeName, ThermostatModeName, WindowMode } from '../../shared/types'
 import { quiet } from './use-nest'
 
@@ -98,8 +98,8 @@ export function Widget({ state }: { state: AppState }) {
         <button type="button" aria-label="Decrease setpoint" disabled={!adjustable} onClick={() => quiet(() => window.nest.nudgeSetpoint(-1))}>
           −
         </button>
-        <p className="setpoint" title={setpoint === undefined ? undefined : `${setpoint.toFixed(2)} °C`}>
-          <span>{setpoint === undefined ? '—' : formatCelsius(setpoint)}</span>
+        <p className="setpoint" title={setpoint === undefined ? undefined : `${formatSetpoint(setpoint)} °C`}>
+          <span>{setpoint === undefined ? '—' : formatSetpoint(setpoint)}</span>
           <small>{mode === 'COOL' ? 'cool' : 'heat'}</small>
         </p>
         <button type="button" aria-label="Increase setpoint" disabled={!adjustable} onClick={() => quiet(() => window.nest.nudgeSetpoint(1))}>

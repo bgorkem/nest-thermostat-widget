@@ -1,6 +1,14 @@
+import { roundToHalfDegree } from './commands'
+
 export function formatCelsius(value: number): string {
   if (!Number.isFinite(value)) return '—'
   return (Math.round(value * 10) / 10).toFixed(1)
+}
+
+export function formatSetpoint(value: number): string {
+  if (!Number.isFinite(value)) return '—'
+  const snapped = roundToHalfDegree(value)
+  return Number.isInteger(snapped) ? String(snapped) : snapped.toFixed(1)
 }
 
 export function formatHumidity(value: number): string {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ageLabel, formatCelsius, isStale } from '../src/shared/format'
+import { ageLabel, formatCelsius, formatSetpoint, isStale } from '../src/shared/format'
 import { errorMessage, redact } from '../src/main/redact'
 import { requireClientSecret, requireRefreshToken } from '../src/main/validate'
 
@@ -8,6 +8,14 @@ describe('display formatting', () => {
     expect(formatCelsius(20.75)).toBe('20.8')
     expect(formatCelsius(21.05)).toBe('21.1')
     expect(formatCelsius(21)).toBe('21.0')
+  })
+
+  it('shows setpoints on the half-degree grid', () => {
+    expect(formatSetpoint(20.9)).toBe('21')
+    expect(formatSetpoint(21)).toBe('21')
+    expect(formatSetpoint(21.24)).toBe('21')
+    expect(formatSetpoint(21.25)).toBe('21.5')
+    expect(formatSetpoint(21.5)).toBe('21.5')
   })
 
   it('marks a reading stale after two missed polls', () => {

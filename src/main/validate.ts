@@ -1,9 +1,4 @@
-import {
-  DEFAULT_CLIENT_ID,
-  DEFAULT_PROJECT_ID,
-  MAX_POLL_INTERVAL_SEC,
-  MIN_POLL_INTERVAL_SEC,
-} from '../shared/constants'
+import { MAX_POLL_INTERVAL_SEC, MIN_POLL_INTERVAL_SEC } from '../shared/constants'
 import type { EcoModeName, SettingsPatch, ThermostatModeName, WindowMode } from '../shared/types'
 
 const PROJECT_ID = /^[A-Za-z0-9_-]{8,128}$/
@@ -13,14 +8,16 @@ const REFRESH_TOKEN = /^[^\s]{20,2048}$/
 const MODES = new Set<ThermostatModeName>(['HEAT', 'COOL', 'HEATCOOL', 'OFF'])
 const ECO = new Set<EcoModeName>(['OFF', 'MANUAL_ECO'])
 
-export function requireProjectId(value: unknown, fallback = DEFAULT_PROJECT_ID): string {
-  const candidate = typeof value === 'string' && value.trim() ? value.trim() : fallback
+export function requireProjectId(value: unknown, fallback = ''): string {
+  const candidate = typeof value === 'string' && value.trim() ? value.trim() : fallback.trim()
+  if (!candidate) throw new Error('Enter your Device Access project id.')
   if (!PROJECT_ID.test(candidate)) throw new Error('Project id looks wrong.')
   return candidate
 }
 
-export function requireClientId(value: unknown, fallback = DEFAULT_CLIENT_ID): string {
-  const candidate = typeof value === 'string' && value.trim() ? value.trim() : fallback
+export function requireClientId(value: unknown, fallback = ''): string {
+  const candidate = typeof value === 'string' && value.trim() ? value.trim() : fallback.trim()
+  if (!candidate) throw new Error('Enter your OAuth client id.')
   if (!CLIENT_ID.test(candidate)) throw new Error('OAuth client id looks wrong.')
   return candidate
 }

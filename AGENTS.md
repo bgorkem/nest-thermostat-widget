@@ -12,7 +12,7 @@ Personal desktop widget for one Google Nest thermostat. It is an Electron window
 
 ## Secrets
 
-The client secret and refresh token go through `safeStorage` into `credentials.bin` under `userData`. That file is ciphertext. The OS holds the key (Keychain, DPAPI, or libsecret). If the backend is `basic_text`, refuse to save. Do not log tokens, authorization codes, or request bodies. Project id and OAuth client id are not secrets; the defaults live in `src/shared/constants.ts`.
+The client secret and refresh token go through `safeStorage` into `credentials.bin` under `userData`. That file is ciphertext. The OS holds the key (Keychain, DPAPI, or libsecret). If the backend is `basic_text`, refuse to save. Do not log tokens, authorization codes, or request bodies. Do not ship a project id, OAuth client id, or client secret. Each user creates a Device Access project and pastes their own ids on the setup screen.
 
 ## Demo
 

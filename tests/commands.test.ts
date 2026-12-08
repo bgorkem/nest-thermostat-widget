@@ -13,7 +13,7 @@ describe('thermostat commands', () => {
   it('builds SetHeat, SetMode and SetEco payloads', () => {
     expect(buildSetHeat(21.05)).toEqual({
       command: COMMAND.setHeat,
-      params: { heatCelsius: 21.05 },
+      params: { heatCelsius: 21 },
     })
     expect(buildSetMode('HEAT')).toEqual({
       command: COMMAND.setMode,
@@ -29,8 +29,15 @@ describe('thermostat commands', () => {
     })
   })
 
-  it('steps a heat setpoint by 0.5°C without binary drift', () => {
-    let heat = 21.05
+  it('snaps to half degrees before stepping', () => {
+    expect(stepSetpoint(20.9, 1)).toBe(21.5)
+    expect(stepSetpoint(20.9, -1)).toBe(20.5)
+    expect(stepSetpoint(21, 1)).toBe(21.5)
+    expect(stepSetpoint(21.5, 1)).toBe(22)
+  })
+
+  it('steps a heat setpoint by 0.5°C on the half-degree grid', () => {
+    let heat = 20.9
     for (let count = 0; count < 3; count += 1) {
       const plan = planSetpointStep({
         mode: 'HEAT',
@@ -41,8 +48,8 @@ describe('thermostat commands', () => {
       })
       heat = plan?.heatCelsius ?? heat
     }
-    expect(heat).toBe(22.55)
-    expect(stepSetpoint(22.55, -1)).toBe(22.05)
+    expect(heat).toBe(22.5)
+    expect(stepSetpoint(22.5, -1)).toBe(22)
   })
 
   it('sends one heat target for the whole burst', () => {
@@ -50,12 +57,12 @@ describe('thermostat commands', () => {
       mode: 'HEAT',
       ecoMode: 'OFF',
       connectivity: 'ONLINE',
-      heatCelsius: 22.55,
+      heatCelsius: 22.4,
       direction: 1,
     })
     expect(plan?.command).toEqual({
       command: COMMAND.setHeat,
-      params: { heatCelsius: 23.05 },
+      params: { heatCelsius: 23 },
     })
   })
 

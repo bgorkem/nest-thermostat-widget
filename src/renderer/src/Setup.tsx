@@ -43,16 +43,28 @@ export function Setup({ state, reauth = false }: { state: AppState; reauth?: boo
       <p className="eyebrow">Nest thermostat</p>
       <h1>Connect</h1>
       <p className="lede">
-        The client secret and refresh token are encrypted with the operating system keychain. They are never written in
-        plaintext.
+        Use your own Device Access project. The client secret and refresh token are encrypted with the operating system
+        keychain.
       </p>
       <form
         onSubmit={(event) => {
           event.preventDefault()
         }}
       >
-        <Field label="Project ID" value={projectId} onChange={setProjectId} autoComplete="off" />
-        <Field label="OAuth client ID" value={clientId} onChange={setClientId} autoComplete="off" />
+        <Field
+          label="Project ID"
+          value={projectId}
+          onChange={setProjectId}
+          autoComplete="off"
+          placeholder="Device Access UUID"
+        />
+        <Field
+          label="OAuth client ID"
+          value={clientId}
+          onChange={setClientId}
+          autoComplete="off"
+          placeholder="….apps.googleusercontent.com"
+        />
         <Field
           label="Client secret"
           value={clientSecret}
@@ -70,8 +82,9 @@ export function Setup({ state, reauth = false }: { state: AppState; reauth?: boo
           className="primary"
           disabled={busy}
           onClick={() => {
-            if (!clientSecret.trim()) {
-              setLocalError('Enter the OAuth client secret.')
+            const missing = missingConnectFields(projectId, clientId, clientSecret)
+            if (missing) {
+              setLocalError(missing)
               return
             }
             setLocalError(null)
@@ -93,8 +106,9 @@ export function Setup({ state, reauth = false }: { state: AppState; reauth?: boo
           className="secondary"
           disabled={busy}
           onClick={() => {
-            if (!clientSecret.trim() || !refreshToken.trim()) {
-              setLocalError('Enter the client secret and refresh token.')
+            const missing = missingConnectFields(projectId, clientId, clientSecret, refreshToken)
+            if (missing) {
+              setLocalError(missing)
               return
             }
             setLocalError(null)
@@ -116,11 +130,24 @@ export function Setup({ state, reauth = false }: { state: AppState; reauth?: boo
         </button>
       ) : null}
       <p className="fine">
-        Add <code>{state.redirectUri}</code> to the OAuth client. The consent screen must be In production, or Google
-        expires refresh tokens after 7 days.
+        Create your own project (see the README). Add <code>{state.redirectUri}</code> to that OAuth client. The consent
+        screen must be In production, or Google expires refresh tokens after 7 days.
       </p>
     </main>
   )
+}
+
+function missingConnectFields(
+  projectId: string,
+  clientId: string,
+  clientSecret: string,
+  refreshToken?: string,
+): string | null {
+  if (!projectId.trim()) return 'Enter your Device Access project id.'
+  if (!clientId.trim()) return 'Enter your OAuth client id.'
+  if (!clientSecret.trim()) return 'Enter the OAuth client secret.'
+  if (refreshToken !== undefined && !refreshToken.trim()) return 'Enter the client secret and refresh token.'
+  return null
 }
 
 function Field({
@@ -129,6 +156,7 @@ function Field({
   onChange,
   secret = false,
   autoComplete,
+  placeholder,
   trailing,
 }: {
   label: string
@@ -136,6 +164,7 @@ function Field({
   onChange: (value: string) => void
   secret?: boolean
   autoComplete?: string
+  placeholder?: string
   trailing?: ReactNode
 }) {
   return (
@@ -146,6 +175,7 @@ function Field({
           value={value}
           type={secret ? 'password' : 'text'}
           autoComplete={autoComplete}
+          placeholder={placeholder}
           spellCheck={false}
           onChange={(event) => onChange(event.target.value)}
         />

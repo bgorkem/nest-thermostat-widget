@@ -12,11 +12,24 @@ const FILE_NAME = 'credentials.bin'
 /**
  * Ciphertext lives in the app's user-data folder. The encryption key is held
  * by the OS (Keychain, DPAPI, or libsecret). The plaintext is never written.
- * The basic_text backend is a plaintext fallback, so it is refused.
+ * On Linux the basic_text backend is a plaintext fallback, so it is refused.
+ * getSelectedStorageBackend exists only on Linux; calling it on macOS throws.
  */
 export function encryptionAvailable(): boolean {
-  if (!safeStorage.isEncryptionAvailable()) return false
-  return safeStorage.getSelectedStorageBackend() !== 'basic_text'
+  return canStoreCredentials(process.platform, safeStorage)
+}
+
+export function canStoreCredentials(
+  platform: NodeJS.Platform,
+  storage: {
+    isEncryptionAvailable: () => boolean
+    getSelectedStorageBackend?: () => string
+  },
+): boolean {
+  if (!storage.isEncryptionAvailable()) return false
+  if (platform !== 'linux') return true
+  const backend = storage.getSelectedStorageBackend?.()
+  return backend !== undefined && backend !== 'basic_text'
 }
 
 export function loadCredentials(): StoredCredentials | null {

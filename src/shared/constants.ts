@@ -1,7 +1,3 @@
-export const DEFAULT_PROJECT_ID = '01b89564-a122-4435-a470-f1c6855cb8ac'
-export const DEFAULT_CLIENT_ID =
-  '137341263374-2460tia9aplqmfr4hnj3fd6hpu194abs.apps.googleusercontent.com'
-
 export const SDM_SCOPE = 'https://www.googleapis.com/auth/sdm.service'
 export const TOKEN_ENDPOINT = 'https://oauth2.googleapis.com/token'
 export const SDM_API_BASE = 'https://smartdevicemanagement.googleapis.com/v1'

@@ -78,6 +78,7 @@ export class NestController {
 
   async start(): Promise<void> {
     if (this.demoScene === 'setup') {
+      this.stored = { ...this.stored, projectId: '', clientId: '' }
       this.phase = 'setup'
       this.publish()
       return
