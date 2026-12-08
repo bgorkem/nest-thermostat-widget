@@ -1,0 +1,35 @@
+appId: com.personal.nest-thermostat-widget
+productName: Nest Thermostat
+copyright: Copyright © 2026
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - package.json
+asar: true
+npmRebuild: false
+extraResources:
+  - from: build/trayTemplate.png
+    to: trayTemplate.png
+  - from: build/trayTemplate@2x.png
+    to: trayTemplate@2x.png
+  - from: build/tray.png
+    to: tray.png
+mac:
+  category: public.app-category.utilities
+  target:
+    - dmg
+    - zip
+  darkModeSupport: true
+  extendInfo:
+    LSUIElement: true
+win:
+  target:
+    - nsis
+  signAndEditExecutable: false
+linux:
+  target:
+    - AppImage
+  category: Utility
+  maintainer: personal

@@ -1,0 +1,48 @@
+{
+  "name": "nest-thermostat-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compact desktop widget for a Google Nest thermostat",
+  "main": "./out/main/index.js",
+  "author": "Personal use",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "demo": "cross-env NEST_WIDGET_DEMO=1 electron-vite dev",
+    "demo:heating": "cross-env NEST_WIDGET_DEMO=1 NEST_WIDGET_DEMO_STATE=heating electron-vite dev",
+    "demo:offline": "cross-env NEST_WIDGET_DEMO=1 NEST_WIDGET_DEMO_STATE=offline electron-vite dev",
+    "demo:setup": "cross-env NEST_WIDGET_DEMO=1 NEST_WIDGET_DEMO_STATE=setup electron-vite dev",
+    "demo:reauth": "cross-env NEST_WIDGET_DEMO=1 NEST_WIDGET_DEMO_STATE=reauth electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "dist": "npm run build && electron-builder",
+    "dist:mac": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "dist:linux": "npm run build && electron-builder --linux AppImage"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "cross-env": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
